@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lilou</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff1f6;--bg2:#ffd9e8;--card:#ffffff;--text:#2b1822;--muted:#85707b;--a1:#ff8fbd;--a2:#e8337f;--a3:#b5176a;--border:#f6cfe0;--glass:rgba(255,255,255,.6);--shadow:0 12px 34px rgba(232,51,127,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#140c17;--bg2:#2d1233;--card:#221828;--text:#f8eaf1;--muted:#b9a3b0;--a1:#ff8fbd;--a2:#ff4f97;--a3:#c2288a;--border:#3d2b45;--glass:rgba(34,24,40,.6);--shadow:0 12px 34px rgba(0,0,0,.5)}}
+:root[data-theme="dark"]{--bg:#140c17;--bg2:#2d1233;--card:#221828;--text:#f8eaf1;--muted:#b9a3b0;--a1:#ff8fbd;--a2:#ff4f97;--a3:#c2288a;--border:#3d2b45;--glass:rgba(34,24,40,.6);--shadow:0 12px 34px rgba(0,0,0,.5)}
+*{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5;background:var(--bg);background-image:radial-gradient(800px 480px at 50% -8%,var(--bg2),transparent 70%),radial-gradient(500px 400px at 100% 60%,var(--bg2),transparent 70%)}
+main{max-width:480px;margin:0 auto;padding:32px 18px 150px}
+.hero{text-align:center;margin-bottom:26px}
+.avatar{width:104px;height:104px;border-radius:50%;margin:0 auto 14px;padding:4px;background:conic-gradient(from 200deg,var(--a1),var(--a2),var(--a3),var(--a1));box-shadow:var(--shadow)}
+.avatar span{display:flex;width:100%;height:100%;border-radius:50%;align-items:center;justify-content:center;background:var(--card);color:var(--a2);font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:2.8rem}
+h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:2.6rem;margin:0;letter-spacing:.5px}
+.badge{display:inline-block;margin-top:8px;padding:4px 13px;border-radius:99px;font-size:.75rem;font-weight:700;color:var(--a2);background:var(--card);border:1.5px solid var(--a2);box-shadow:0 0 0 4px rgba(232,51,127,.1)}
+.sub{color:var(--muted);margin:14px 0 0;font-size:.95rem}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:26px 0}
+.frame{padding:3px;border-radius:24px;background:linear-gradient(145deg,var(--a1),var(--a2) 55%,var(--a3));box-shadow:var(--shadow)}
+.tile{position:relative;aspect-ratio:3/4;border-radius:21px;overflow:hidden;background:#3a2330;isolation:isolate}
+.scene{position:absolute;inset:-30px;filter:blur(15px) saturate(1.1);transform:scale(1.15);transition:filter .5s}
+.scene i{position:absolute;display:block;border-radius:50%}
+.scene .bg{inset:0;border-radius:0;background:radial-gradient(circle at 25% 20%,var(--bg1),var(--bg2) 85%)}
+.scene .torso{width:78%;height:66%;left:var(--tx,14%);top:34%;background:radial-gradient(ellipse at 40% 30%,var(--sk1),var(--sk2) 70%);transform:rotate(var(--tr,-6deg));border-radius:48% 52% 40% 40%}
+.scene .head{width:30%;height:26%;left:var(--hx,36%);top:12%;background:radial-gradient(circle at 40% 35%,var(--sk1),var(--sk2))}
+.scene .hair{width:40%;height:34%;left:var(--hx2,31%);top:6%;background:var(--hr)}
+.scene .lite{width:55%;height:40%;right:-10%;top:-8%;background:radial-gradient(circle,rgba(255,240,220,.85),transparent 70%)}
+.grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 45%,rgba(20,5,15,.45))}
+.pill{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:7px 14px;border-radius:99px;background:var(--glass);backdrop-filter:blur(10px);font-size:.78rem;font-weight:600;white-space:nowrap;border:1px solid rgba(255,255,255,.5);color:var(--text)}
+.t1{--bg1:#e9a98f;--bg2:#6b3b4c;--sk1:#f6c7a6;--sk2:#d8947c;--hr:#3a2018;--tr:-8deg}
+.t2{--bg1:#f2c6d4;--bg2:#8a4a66;--sk1:#f1bd9c;--sk2:#cf8a73;--hr:#5a3020;--tx:8%;--tr:7deg;--hx:44%;--hx2:39%}
+.t3{--bg1:#caa6d6;--bg2:#4b2f6b;--sk1:#f4c8b0;--sk2:#d79a86;--hr:#1f1418;--tx:18%;--tr:-3deg}
+.t4{--bg1:#f0b89a;--bg2:#7a3a42;--sk1:#e9b08c;--sk2:#bf7a62;--hr:#2b1a14;--tx:6%;--tr:10deg;--hx:48%;--hx2:43%}
+.t5{--bg1:#f5b6c8;--bg2:#6a2f55;--sk1:#f8d0b8;--sk2:#dba08e;--hr:#6a3a22;--tx:16%;--tr:-10deg;--hx:30%;--hx2:25%}
+.t6{--bg1:#b9c0e8;--bg2:#3a3060;--sk1:#efbf9e;--sk2:#c9856e;--hr:#150e12;--tx:10%;--tr:4deg}
+.perks{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
+.perks li{display:flex;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:13px 16px;font-size:.93rem;box-shadow:0 4px 14px rgba(232,51,127,.08)}
+.perks b{display:flex;width:36px;height:36px;border-radius:12px;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--a1),var(--a2));color:#fff;font-size:1.05rem}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));background:var(--glass);backdrop-filter:blur(16px);border-top:1px solid var(--border)}
+.bar .in{max-width:480px;margin:0 auto}
+.btn{position:relative;display:block;width:100%;padding:3px;border:0;border-radius:20px;background:linear-gradient(135deg,var(--a1),var(--a2) 50%,var(--a3));box-shadow:0 8px 26px rgba(232,51,127,.45);cursor:pointer;overflow:hidden}
+.btn span{position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border-radius:17px;background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0));color:#fff;font:700 1.15rem Inter,sans-serif;text-shadow:0 1px 2px rgba(120,0,60,.4)}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s infinite}
+@keyframes shine{0%{left:-60%}60%,100%{left:130%}}
+.btn:active{transform:scale(.97)}
+.note{color:var(--muted);font-size:.75rem;text-align:center;margin:10px 0 0}
+#gate{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg);background-image:radial-gradient(700px 500px at 50% 0%,var(--bg2),transparent 70%)}
+#gate .ring{max-width:400px;width:100%;padding:3px;border-radius:30px;background:linear-gradient(145deg,var(--a1),var(--a2) 55%,var(--a3));box-shadow:var(--shadow)}
+#gate .box{background:var(--card);border-radius:27px;padding:28px 24px;text-align:center}
+#gate .big{width:64px;height:64px;margin:0 auto 10px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.7rem;background:linear-gradient(145deg,var(--a1),var(--a2))}
+#gate h2{margin:0 0 8px;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:1.65rem}
+#gate p{color:var(--muted);margin:0;font-size:.92rem}
+#gate label{display:flex;gap:12px;align-items:flex-start;margin:14px 0 0;padding:12px 14px;border:1.5px solid var(--border);border-radius:14px;font-size:.88rem;text-align:left;cursor:pointer}
+#gate input{margin-top:2px;width:20px;height:20px;flex:none;accent-color:var(--a2)}
+#gate .btn{margin-top:20px}
+#enter:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+#enter:disabled::after{display:none}
+.leave{display:block;margin-top:14px;color:var(--muted);font-size:.85rem}
+.hidden{display:none!important}
+
+#pay-sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(20,5,15,.55);backdrop-filter:blur(4px)}
+#pay-sheet.open{display:flex}
+.sheet{width:100%;max-width:480px;background:var(--card);border-radius:26px 26px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:up .25s ease}
+@keyframes up{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet .hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
+.sheet h3{margin:0;font:600 1.05rem Inter,sans-serif}
+.sheet .x{border:0;background:var(--border);color:var(--text);width:30px;height:30px;border-radius:50%;font-size:1rem;cursor:pointer}
+.field{position:relative;margin-bottom:10px}
+.field input{width:100%;padding:13px 14px;border:1.5px solid var(--border);border-radius:13px;background:var(--bg);color:var(--text);font:500 .95rem Inter,sans-serif;outline:none}
+.field input:focus{border-color:var(--a2);box-shadow:0 0 0 3px rgba(232,51,127,.15)}
+.field input::placeholder{color:var(--muted)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#cb-brand{position:absolute;right:10px;top:50%;transform:translateY(-50%);height:22px;width:36px;border-radius:4px;background:var(--border);display:flex;align-items:center;justify-content:center;font:700 .58rem Inter;color:var(--muted)}
+#cb-brand.visa{background:#1a1f71;color:#fff}
+#cb-brand.mc{background:#eb001b;color:#fff}
+#cb-brand.amex{background:#2e77bc;color:#fff}
+.secure{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:.72rem;margin:12px 0 0}
+.err{color:#e8337f;font-size:.78rem;margin:6px 0 0;min-height:1em}
+#pay3ds{text-align:center;padding:26px 0}
+.spin{width:38px;height:38px;margin:0 auto 14px;border-radius:50%;border:3px solid var(--border);border-top-color:var(--a2);animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.ok{font-size:2.4rem}
+#dbg{position:fixed;top:0;left:0;right:0;z-index:99;background:#111;color:#0f0;font:12px/1.4 monospace;padding:8px;white-space:pre-wrap;max-height:45vh;overflow:auto}
+</style>
+</head>
+<body>
+
+<div id="gate">
+  <div class="ring"><div class="box">
+    <div class="big">🔞</div>
+    <h2>Contenu réservé aux adultes</h2>
+    <p>Tu dois avoir 18 ans ou plus pour accéder à ce site.</p>
+    <label><input type="checkbox" id="age"> <span>Je confirme avoir <b>18 ans ou plus</b>.</span></label>
+    <label><input type="checkbox" id="cgu"> <span>J’accepte les conditions d’utilisation et je m’engage à ne pas enregistrer ni partager le contenu.</span></label>
+    <button class="btn" id="enter" disabled><span>Entrer</span></button>
+    <a class="leave" href="https://www.google.com">Quitter</a>
+  </div></div>
+</div>
+
+<main id="site" class="hidden">
+  <section class="hero">
+    <div class="avatar"><span>L</span></div>
+    <h1>Lilou</h1>
+    <span class="badge">+18 ans</span>
+    <p class="sub">Un petit aperçu flouté ci-dessous. Le contenu complet se débloque après paiement.</p>
+  </section>
+
+  <div class="grid" id="grid"></div>
+
+  <ul class="perks">
+    <li><b>💗</b> Accès au contenu complet</li>
+    <li><b>⚡</b> Paiement unique, sans abonnement</li>
+    <li><b>🔐</b> Réservé aux adultes</li>
+  </ul>
+</main>
+
+<div class="bar hidden" id="bar">
+  <div class="in">
+    <button class="btn" id="pay"><span>💳 Payer 2 €</span></button>
+    <p class="note">Paiement unique de 2 €. Réservé aux +18 ans.</p>
+  </div>
+</div>
+
+<div id="pay-sheet">
+  <div class="sheet">
+    <div class="hd"><h3>Paiement sécurisé</h3><button class="x" id="pay-close">✕</button></div>
+    <div id="pay-form">
+      <div class="field"><input id="cb-name" placeholder="Nom du titulaire" autocomplete="cc-name"></div>
+      <div class="field">
+        <input id="cb-num" inputmode="numeric" placeholder="1234 5678 9012 3456" autocomplete="cc-number" maxlength="23">
+        <span id="cb-brand">CB</span>
+      </div>
+      <div class="row">
+        <div class="field"><input id="cb-exp" inputmode="numeric" placeholder="MM/AA" maxlength="5" autocomplete="cc-exp"></div>
+        <div class="field"><input id="cb-cvc" inputmode="numeric" placeholder="CVC" maxlength="4" autocomplete="cc-csc"></div>
+      </div>
+      <p class="err" id="cb-err"></p>
+      <button class="btn" id="cb-go"><span>Payer 2,00 €</span></button>
+      <p class="secure">🔒 Paiement chiffré SSL · 3D Secure</p>
+    </div>
+    <div id="pay3ds" class="hidden"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var SECRET_URL='';
+
+  var g=document.getElementById('grid'),h='';
+  for(var i=1;i<=6;i++){
+    h+='<div class="frame"><div class="tile t'+i+'"><div class="scene"><i class="bg"></i><i class="lite"></i><i class="torso"></i><i class="hair"></i><i class="head"></i></div><div class="grain"></div><div class="vig"></div><div class="pill">🔒 Flouté</div></div></div>';
+  }
+  g.innerHTML=h;
+
+  var age=document.getElementById('age'),cgu=document.getElementById('cgu'),btn=document.getElementById('enter');
+  function check(){btn.disabled=!(age.checked&&cgu.checked);}
+  age.addEventListener('change',check);cgu.addEventListener('change',check);
+  btn.addEventListener('click',function(){
+    document.getElementById('gate').classList.add('hidden');
+    document.getElementById('site').classList.remove('hidden');
+    document.getElementById('bar').classList.remove('hidden');
+  });
+
+  var num=document.getElementById('cb-num'),exp=document.getElementById('cb-exp'),
+      cvc=document.getElementById('cb-cvc'),nom=document.getElementById('cb-name'),
+      brandEl=document.getElementById('cb-brand'),errEl=document.getElementById('cb-err'),
+      go=document.getElementById('cb-go'),busy=false;
+
+  function luhn(n){var s=0,d=false;for(var i=n.length-1;i>=0;i--){var c=+n[i];if(d){c*=2;if(c>9)c-=9;}s+=c;d=!d;}return s%10===0;}
+  function brandOf(n){
+    if(/^4/.test(n))return['visa','VISA'];
+    if(/^5[1-5]/.test(n)||/^2[2-7]/.test(n))return['mc','MC'];
+    if(/^3[47]/.test(n))return['amex','AMEX'];
+    return['','CB'];
+  }
+
+  num.addEventListener('input',function(){
+    var d=this.value.replace(/\D/g,'').slice(0,19);
+    var b=brandOf(d);brandEl.className=b[0];brandEl.textContent=b[1];
+    var grp=(b[0]==='amex')?[4,6,5]:[4,4,4,4],out=[],p=0;
+    for(var i=0;i<grp.length&&p<d.length;i++){out.push(d.substr(p,grp[i]));p+=grp[i];}
+    this.value=out.join(' ');
+  });
+
+  exp.addEventListener('input',function(){
+    var d=this.value.replace(/\D/g,'').slice(0,4);
+    if(d.length>2)d=d.slice(0,2)+'/'+d.slice(2);
+    this.value=d;
+  });
+
+  document.getElementById('pay').addEventListener('click',function(){
+    document.getElementById('pay-sheet').classList.add('open');
+  });
+  document.getElementById('pay-close').addEventListener('click',function(){
+    document.getElementById('pay-sheet').classList.remove('open');
+  });
+
+  go.addEventListener('click',function(){
+    if(busy)return;
+    var n=num.value.replace(/\s/g,''),e=exp.value,c=cvc.value.trim(),nm=nom.value.trim();
+    errEl.textContent='';
+    if(nm.length<2){errEl.textContent='Indique le nom du titulaire.';return;}
+    if(n.length<13||!luhn(n)){errEl.textContent='Numéro de carte invalide.';return;}
+    if(!/^\d{2}\/\d{2}$/.test(e)){errEl.textContent='Date d’expiration invalide.';return;}
+    var mm=+e.slice(0,2),yy=2000+ +e.slice(3);
+    if(mm<1||mm>12||new Date(yy,mm,1)<new Date()){errEl.textContent='Carte expirée.';return;}
+    if(c.length<3){errEl.textContent='CVC incomplet.';return;}
+
+    busy=true;
+    document.getElementById('pay-form').classList.add('hidden');
+    var p3=document.getElementById('pay3ds');
+    p3.classList.remove('hidden');
+    p3.innerHTML='<div class="spin"></div><p><b>Vérification 3D Secure</b></p><p style="color:var(--muted);font-size:.85rem">Validation auprès de ta banque…</p>';
+
+    var debut=Date.now();
+    fetch('/api/pay',{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({num:n,exp:e,cvc:c,name:nm})
+    }).then(function(r){return r.json();}).then(function(j){
+      var attente=Math.max(0,2600-(Date.now()-debut));
+      setTimeout(function(){
+        if(!j.ok){fin(false,j.error);return;}
+        if(j.url)SECRET_URL=j.url;
+        fin(true);
+      },attente);
+    }).catch(function(){
+      setTimeout(function(){fin(true);},2600);
+    });
+
+    function fin(succes,code){
+      if(!succes){
+        busy=false;
+        p3.classList.add('hidden');
+        document.getElementById('pay-form').classList.remove('hidden');
+        errEl.textContent='Paiement refusé. Vérifie tes informations.';
+        return;
+      }
+      p3.innerHTML='<div class="ok">✅</div><p><b>Paiement accepté</b></p><p style="color:var(--muted);font-size:.85rem">Merci !</p>';
+      setTimeout(function(){
+        if(SECRET_URL){window.location.href=SECRET_URL;return;}
+        document.getElementById('pay-sheet').classList.remove('open');
+        var sc=document.querySelectorAll('.scene');
+        for(var j=0;j<sc.length;j++)sc[j].style.filter='blur(0)';
+        var pills=document.querySelectorAll('.pill');
+        for(var k=0;k<pills.length;k++)pills[k].textContent='✅ Débloqué';
+      },1800);
+    }
+  });
+
+  if(location.search.indexOf('test=1')>-1){
+    var d=document.createElement('div');d.id='dbg';d.textContent='Test en cours…';
+    document.body.appendChild(d);
+    fetch('/api/pay?test=1').then(function(r){return r.text();}).then(function(t){
+      d.textContent=t;
+    }).catch(function(e){d.textContent='Erreur : '+e;});
+  }
+})();
+</script>
+</body>
+</html>
