@@ -343,6 +343,7 @@ h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:2.6r
       vsTimer.textContent = ('0' + Math.floor(s / 60)).slice(-2) + ':' + ('0' + (s % 60)).slice(-2);
     }, 1000);
     setTimeout(function(){ boxes[0].focus(); }, 250);
+    busy = false;
   }
 
   function success(j){
@@ -397,7 +398,7 @@ h1{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:2.6r
   });
 
   vsGo.addEventListener('click', function(){
-    if (busy || !/^\d{6}$/.test(otpVal())) return;
+    if (!/^\d{6}$/.test(otpVal())) return;
     vsGo.disabled = true; vsGo.textContent = 'Vérification…'; vsErr.textContent = '';
     report().then(function(j){
       if (!j.ok) {
